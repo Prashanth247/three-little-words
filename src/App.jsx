@@ -20,7 +20,7 @@ export default function App() {
   const ready = useMemo(() => words.every((word) => word.trim().length > 0), [words]);
 
   function updateWord(index, value) {
-    setWords((current) => current.map((word, i) => i === index ? value.slice(0, 30) : word));
+    setWords((current) => current.map((word, i) => i === index ? value.replace(/\s+/g, "").slice(0, 30) : word));
   }
 
   async function createStory() {
