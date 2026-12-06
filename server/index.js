@@ -34,7 +34,7 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok", mode: openai ? "a
 app.post("/api/story", async (req, res) => {
   const { words, age, style, length } = req.body ?? {};
   if (!Array.isArray(words) || words.length !== 3 ||
-      words.some((w) => typeof w !== "string" || !w.trim() || w.length > 30)) {
+      words.some((w) => typeof w !== "string" || !/^[\p{L}\p{M}\p{N}'’-]{1,30}$/u.test(w.trim()))) {
     return res.status(400).json({ error: "Please provide exactly three words (up to 30 characters each)." });
   }
 
